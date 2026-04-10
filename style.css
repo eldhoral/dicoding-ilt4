@@ -1,0 +1,161 @@
+/* =========================================
+   BASE STYLES (Global Rules)
+   ========================================= */
+
+* {
+    margin: 0;
+    /* Removes default browser outer spacing */
+    padding: 0;
+    /* Removes default browser inner spacing */
+    box-sizing: border-box;
+    /* Ensures padding and borders are included in the element's total width and height */
+    font-family: 'Arial', sans-serif;
+    /* Sets the default font for the entire page */
+}
+
+body {
+    background-color: #fdfaf5;
+    /* Sets a soft cream background color */
+    color: #333;
+    /* Sets the default text color to dark gray */
+}
+
+/* =========================================
+   HEADER & NAVIGATION
+   ========================================= */
+
+header {
+    display: flex;
+    /* Uses Flexbox to align child elements (logo and nav) */
+    justify-content: space-between;
+    /* Pushes the logo to the far left and the nav to the far right */
+    align-items: center;
+    /* Vertically centers the items within the header */
+    padding: 20px 5%;
+    /* Adds spacing inside the header (top/bottom and left/right) */
+}
+
+.logo {
+    font-size: 1.5rem;
+    /* Increases the font size of the logo */
+    font-weight: bold;
+    /* Makes the logo text bold */
+    color: #9d56d7;
+    /* Applies a calm green color to the logo */
+}
+
+nav ul {
+    display: flex;
+    /* Uses Flexbox to arrange list items horizontally */
+    list-style: none;
+    /* Removes default bullet points from the list */
+}
+
+nav ul li {
+    margin-left: 20px;
+    /* Adds space to the left of each navigation item */
+}
+
+nav ul li a {
+    text-decoration: none;
+    /* Removes the default underline from the links */
+    color: #555;
+    /* Sets the link text color to a medium gray */
+    font-size: 0.9rem;
+    /* Adjusts the link font size slightly smaller */
+}
+
+/* =========================================
+   HERO SECTION - MOBILE FIRST
+   ========================================= */
+
+.hero {
+    display: flex;
+    /* Uses Flexbox for layout */
+    flex-direction: column;
+    /* (MOBILE FIRST) Stacks elements vertically */
+    align-items: center;
+    /* Centers items horizontally */
+    text-align: center;
+    /* Centers the text inside the elements */
+    padding: 50px 5%;
+    /* Adds spacing around the hero section */
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    /* Makes the main heading large */
+    margin-bottom: 20px;
+    /* Adds space below the heading */
+    line-height: 1.2;
+    /* Controls the spacing between lines of text */
+}
+
+.hero-content p {
+    margin-bottom: 30px;
+    /* Adds space below the paragraph */
+    color: #666;
+    /* Sets the paragraph text color to a lighter gray */
+}
+
+.btn {
+    display: inline-block;
+    /* Makes the link behave like a block element, allowing padding */
+    padding: 12px 30px;
+    /* Defines the clickable area size (top/bottom and left/right) */
+    background-color: #2d5a27;
+    /* Applies the green background color to the button */
+    color: white;
+    /* Sets the button text color to white */
+    text-decoration: none;
+    /* Removes the underline from the button text */
+    border-radius: 5px;
+    /* Slightly rounds the corners of the button */
+}
+
+.hero-image img {
+    max-width: 100%;
+    /* Ensures the image never overflows the screen width (Responsive) */
+    margin-top: 40px;
+    /* Adds space above the image to separate it from the button */
+}
+
+/* =========================================
+   MEDIA QUERIES (Desktop Layout)
+   ========================================= */
+
+@media screen and (min-width: 768px) {
+    /* Applies these styles only if screen width is 768px or wider */
+
+    .hero {
+        flex-direction: row;
+        /* Changes the layout from vertical to horizontal (side-by-side) */
+        text-align: left;
+        /* Aligns text to the left */
+        justify-content: space-between;
+        /* Creates space between the text column and image column */
+        min-height: 80vh;
+        /* Sets a minimum height for the hero section (80% of viewport height) */
+    }
+
+    .hero-content {
+        flex: 1;
+        /* Allows the text content to take up 1 equal portion of available space */
+    }
+
+    .hero-image {
+        flex: 1;
+        /* Allows the image container to take up 1 equal portion of available space */
+        display: flex;
+        /* Uses Flexbox inside the image container */
+        justify-content: flex-end;
+        /* Pushes the image to the right side of its container */
+    }
+
+    .hero-image img {
+        margin-top: 0;
+        /* Removes the top margin since the image is no longer below the text */
+        width: 80%;
+        /* Scales the image to 80% of its container to look proportionate */
+    }
+}
